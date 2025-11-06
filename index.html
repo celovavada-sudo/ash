@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Manual do Spa Day 💖</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    font-family: "Segoe UI", sans-serif;
+    color: #5a2a42;
+    text-align: center;
+  }
+
+  h1 {
+    margin-top: 40px;
+    font-size: 2.5rem;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+  }
+
+  .container {
+    background: #ffeaf1;
+    margin: 40px auto;
+    padding: 25px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0px 4px 20px rgba(0,0,0,0.1);
+  }
+
+  .step {
+    background: #ffffff;
+    padding: 18px;
+    margin-top: 15px;
+    border-radius: 15px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .heart {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    font-size: 30px;
+    animation: float 2s infinite ease-in-out;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+    100% { transform: translateY(0px); }
+  }
+
+  .footer {
+    margin-top: 40px;
+    font-size: 1.1rem;
+    opacity: 0.7;
+  }
+
+  .heartRain span {
+    position: fixed;
+    top: -10px;
+    animation: fall 4s linear infinite;
+    color: #ff5e7e;
+    font-size: 20px;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-10px); opacity: 1; }
+    100% { transform: translateY(800px); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="heartRain"></div>
+
+<h1>Manual do Spa Day da Minha Princesa 💕</h1>
+
+<div class="container">
+  <p style="font-size: 1.2rem;">Amor, segue o passo a passo pra você relaxar, se cuidar e ficar ainda mais maravilhosa 😍</p>
+
+  <div class="step">
+    <div class="heart">💖</div>
+    <h3>✨ Passo 1 — Preparar o Ambiente</h3>
+    <p>Acende o incenso, apaga a luz e coloca uma música calma...  
+    Clima de princesa ON. 👸</p>
+  </div>
+
+  <div class="step">
+    <div class="heart">💗</div>
+    <h3>💆 Passo 2 — Momento do Rosto</h3>
+    <p>Passa o creme facial com carinho…  
+    Deixa agir e relaxa, meu amor. Tua pele merece.</p>
+  </div>
+
+  <div class="step">
+    <div class="heart">💞</div>
+    <h3>🦶 Passo 3 — Escalda-Pés</h3>
+    <p>Água morna + sais = pés agradecendo.  
+    Senta e deixa a alma descansar junto.</p>
+  </div>
+
+  <div class="step">
+    <div class="heart">💓</div>
+    <h3>🧴 Passo 4 — Finalização</h3>
+    <p>Passa hidratante nas mãos, nos braços…  
+    E lembra: se precisar de massagem, chama o *boy mágico* aqui. 😏💗</p>
+  </div>
+
+  <div class="footer">
+    Feito com amor pra você, meu bem. 🌹  
+    <br>— Ass: Seu namorado que é completamente apaixonado por você 💘
+  </div>
+</div>
+
+<script>
+  // chuva de coraçõezinhos
+  function rainHearts() {
+    const rain = document.querySelector('.heartRain');
+    for (let i = 0; i < 20; i++) {
+      const heart = document.createElement('span');
+      heart.innerHTML = "💗";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+      rain.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 4000);
+    }
+  }
+
+  setInterval(rainHearts, 600);
+</script>
+
+</body>
+</html>
